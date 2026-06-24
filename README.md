@@ -17,16 +17,13 @@
 
 如果以后发布到 GitHub Pages，在 iPhone 上用 Safari 打开网页，再点分享按钮，选择“添加到主屏幕”。
 
-## 用 GitHub Desktop 发布
+## GitHub 仓库
 
-这个文件夹已经是一个本地 Git 仓库，并且已经有第一次提交。
+代码仓库：
 
-1. 打开 GitHub Desktop。
-2. 点 `File` -> `Add local repository...`。
-3. 选择 `C:\Users\59239\Documents\糖`。
-4. 点 `Publish repository`。
-5. 仓库名建议用 `sugar-journal`。
-6. 发布后，如果想用网页访问，在 GitHub 仓库里打开 `Settings` -> `Pages`，把来源选为 `Deploy from a branch`，分支选 `main`，文件夹选 `/root`。
+https://github.com/ythyy9/sugar-journal
+
+如果想让它变成可以直接访问的网页，在 GitHub 仓库里打开 `Settings` -> `Pages`，把来源选为 `Deploy from a branch`，分支选 `main`，文件夹选 `/root`。
 
 ## 文件说明
 
