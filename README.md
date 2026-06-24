@@ -23,7 +23,9 @@
 
 https://github.com/ythyy9/sugar-journal
 
-如果想让它变成可以直接访问的网页，在 GitHub 仓库里打开 `Settings` -> `Pages`，把来源选为 `Deploy from a branch`，分支选 `main`，文件夹选 `/root`。
+在线访问：
+
+https://ythyy9.github.io/sugar-journal/
 
 ## 文件说明
 
