@@ -1,0 +1,17 @@
+{
+  "name": "糖分记录",
+  "short_name": "糖分",
+  "description": "记录每天饮料和零食中的糖分摄入。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f9fb",
+  "theme_color": "#f8f9fb",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

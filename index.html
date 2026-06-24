@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f9fb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="糖分记录" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>糖分记录</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/icon.svg" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V5h6v2" />
+      </symbol>
+      <symbol id="icon-edit" viewBox="0 0 24 24">
+        <path d="M4 20h4l11-11a2.8 2.8 0 0 0-4-4L4 16v4Z" />
+      </symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="m4 11 8-7 8 7v9h-5v-6H9v6H4v-9Z" />
+      </symbol>
+      <symbol id="icon-library" viewBox="0 0 24 24">
+        <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z" />
+        <path d="M8 17h11M8 8h7M8 12h6" />
+      </symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24">
+        <path d="M4 20V7M10 20V4M16 20v-9M22 20H2" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 4v10M8 10l4 4 4-4M5 20h14" />
+      </symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24">
+        <path d="M12 14V4M8 8l4-4 4 4M5 20h14" />
+      </symbol>
+      <symbol id="icon-reset" viewBox="0 0 24 24">
+        <path d="M4 7v5h5M20 17a8 8 0 0 1-13.7-5.6L4 12M20 12A8 8 0 0 0 6.3 6.4" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">Sugar Journal</p>
+          <h1>糖分记录</h1>
+        </div>
+        <button class="icon-button" id="installButton" type="button" title="安装到桌面" hidden>
+          <svg><use href="#icon-download"></use></svg>
+        </button>
+      </header>
+
+      <main>
+        <section class="view active" id="view-today" aria-labelledby="today-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" id="todayLabel">今天</p>
+              <h2 id="today-title">今日糖分</h2>
+            </div>
+            <label class="date-field">
+              <span>日期</span>
+              <input id="dateInput" type="date" />
+            </label>
+          </div>
+
+          <section class="summary-panel" aria-label="今日糖分摘要">
+            <div class="summary-number">
+              <span id="todayTotal">0</span>
+              <small>g</small>
+            </div>
+            <div class="summary-copy">
+              <p id="goalText">目标 25g</p>
+              <p id="moodText">还没有记录，先加一杯喝过的东西吧。</p>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="progressFill"></span>
+            </div>
+          </section>
+
+          <section class="tool-panel" aria-labelledby="quick-add-title">
+            <div class="panel-title-row">
+              <h3 id="quick-add-title">快速记录</h3>
+            </div>
+            <form class="quick-form" id="quickForm">
+              <label>
+                <span>饮料或零食</span>
+                <select id="foodSelect" required></select>
+              </label>
+              <label>
+                <span>份数</span>
+                <input id="servingInput" type="number" min="0.25" step="0.25" value="1" required />
+              </label>
+              <button class="primary-button" type="submit">
+                <svg><use href="#icon-plus"></use></svg>
+                记录
+              </button>
+            </form>
+          </section>
+
+          <section class="list-section" aria-labelledby="entries-title">
+            <div class="panel-title-row">
+              <h3 id="entries-title">当天记录</h3>
+              <span class="pill" id="entryCount">0 条</span>
+            </div>
+            <div class="item-list" id="entryList"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-library" aria-labelledby="library-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Food Library</p>
+              <h2 id="library-title">食品库</h2>
+            </div>
+          </div>
+
+          <section class="tool-panel" aria-labelledby="food-form-title">
+            <div class="panel-title-row">
+              <h3 id="food-form-title">添加食品</h3>
+              <button class="text-button" id="cancelEditButton" type="button" hidden>取消编辑</button>
+            </div>
+            <form class="food-form" id="foodForm">
+              <label>
+                <span>名称</span>
+                <input id="foodNameInput" type="text" placeholder="例如：拿铁" required maxlength="40" />
+              </label>
+              <label>
+                <span>分类</span>
+                <select id="foodCategoryInput" required>
+                  <option value="drink">饮料</option>
+                  <option value="snack">零食</option>
+                  <option value="dessert">甜点</option>
+                  <option value="other">其他</option>
+                </select>
+              </label>
+              <label>
+                <span>每份含糖</span>
+                <input id="foodSugarInput" type="number" min="0" step="0.1" placeholder="克" required />
+              </label>
+              <label>
+                <span>每份大小</span>
+                <input id="foodServingInput" type="text" placeholder="例如：330ml / 1 包" required maxlength="24" />
+              </label>
+              <button class="primary-button" type="submit">
+                <svg><use href="#icon-plus"></use></svg>
+                保存
+              </button>
+            </form>
+          </section>
+
+          <section class="list-section" aria-labelledby="library-list-title">
+            <div class="panel-title-row">
+              <h3 id="library-list-title">已保存</h3>
+              <input class="search-input" id="foodSearchInput" type="search" placeholder="搜索" />
+            </div>
+            <div class="item-list" id="foodList"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-insights" aria-labelledby="insights-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Insights</p>
+              <h2 id="insights-title">统计</h2>
+            </div>
+          </div>
+
+          <section class="tool-panel" aria-labelledby="goal-title">
+            <div class="panel-title-row">
+              <h3 id="goal-title">每日目标</h3>
+              <span class="pill" id="goalPill">25g</span>
+            </div>
+            <form class="goal-form" id="goalForm">
+              <label>
+                <span>目标克数</span>
+                <input id="goalInput" type="number" min="1" step="1" required />
+              </label>
+              <button class="secondary-button" type="submit">更新</button>
+            </form>
+          </section>
+
+          <section class="chart-section" aria-labelledby="week-title">
+            <div class="panel-title-row">
+              <h3 id="week-title">近 7 天</h3>
+              <span class="pill" id="weekAverage">平均 0g</span>
+            </div>
+            <div class="bar-chart" id="weekChart"></div>
+          </section>
+
+          <section class="list-section" aria-labelledby="category-title">
+            <div class="panel-title-row">
+              <h3 id="category-title">分类占比</h3>
+            </div>
+            <div class="category-grid" id="categoryGrid"></div>
+          </section>
+
+          <section class="tool-panel" aria-labelledby="data-title">
+            <div class="panel-title-row">
+              <h3 id="data-title">数据</h3>
+            </div>
+            <div class="data-actions">
+              <button class="secondary-button" id="exportButton" type="button">
+                <svg><use href="#icon-download"></use></svg>
+                导出
+              </button>
+              <label class="secondary-button file-button">
+                <svg><use href="#icon-upload"></use></svg>
+                导入
+                <input id="importInput" type="file" accept="application/json" />
+              </label>
+              <button class="danger-button" id="resetButton" type="button">
+                <svg><use href="#icon-reset"></use></svg>
+                清空
+              </button>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <nav class="tab-bar" aria-label="主导航">
+        <button class="tab-button active" type="button" data-view="today">
+          <svg><use href="#icon-home"></use></svg>
+          <span>今天</span>
+        </button>
+        <button class="tab-button" type="button" data-view="library">
+          <svg><use href="#icon-library"></use></svg>
+          <span>食品库</span>
+        </button>
+        <button class="tab-button" type="button" data-view="insights">
+          <svg><use href="#icon-chart"></use></svg>
+          <span>统计</span>
+        </button>
+      </nav>
+    </div>
+
+    <template id="emptyStateTemplate">
+      <div class="empty-state">
+        <p></p>
+      </div>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
